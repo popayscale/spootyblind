@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blind Test Twitch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wizard"><div class="panel box">
+    <a class="home" href="index.html">🏠 Retour au menu</a>
+    <h2>Préparer le blind test</h2>
+    <h3>1. Votre chaîne Twitch</h3>
+    <div class="row"><input id="channel" placeholder="Nom de la chaîne, ex. monpseudo"><button id="connectTwitch" class="secondary">🔌 Connecter</button></div>
+    <div id="chatOk" class="small-note"></div>
+    <h3>2. Votre playlist Spotify</h3>
+    <div class="small-note">Dans l’application Spotify sur ordinateur : ouvrez la playlist, cliquez un titre, <b>Ctrl+A</b> puis <b>Ctrl+C</b>, et collez ici avec <b>Ctrl+V</b>.</div>
+    <textarea id="spotifyLinks" placeholder="https://open.spotify.com/track/…"></textarea>
+    <div class="row"><button id="importBtn" class="primary">➕ Ajouter la liste</button><label>Ou importer un CSV (titres et artistes)<input id="csvFile" type="file" accept=".csv"></label></div>
+    <div class="small-note">Mes playlists enregistrées (cochez celles à jouer) :</div><div id="lists"></div>
+    <div class="status"><b id="trackCount"></b> <span id="importStatus"></span></div>
+    <h3>3. La partie</h3>
+    <div class="two"><label>Nombre de titres<input id="roundLimit" type="number" min="1" value="15"></label><label>Secondes par titre<input id="listenDuration" type="number" min="5" max="30" value="15"></label></div>
+    <div id="durationWarn" class="warn hidden">⚠️ Au-delà de 20 secondes, le lecteur Spotify peut bloquer l'écoute à 10 ou 15 secondes.</div>
+    <div id="durationWarn" class="warn hidden" role="alert">⚠️ Au-delà de 20 secondes, le lecteur Spotify peut couper l’écoute à 10, voire 15 secondes.</div>
+    <div class="row"><select id="playedList"></select><button id="replayGame" class="secondary">↻ Rejouer</button></div>
+    <div class="row"><button id="goBtn" class="primary">▶ Lancer le jeu</button><button id="shuffleBtn" class="secondary">🔀 Mélanger</button><button id="closeWizard" class="secondary">Fermer</button></div>
+  </div></div>
+  <div id="podium" class="hidden"><div id="confetti"></div><h2 id="podiumTitle"></h2><div id="steps"></div><div class="row"><button id="switchPodium" class="secondary"></button><button id="closePodium" class="primary">Fermer</button></div></div>
+  <div id="countdown" class="hidden"><p>La partie commence dans</p><b id="countValue">5</b></div>
+  <div id="toast" class="hidden" role="alert"></div>
+  <div id="manage" class="hidden"><div class="panel">
+    <div class="section-head"><h2>Gestion des scores</h2><button id="closeManage" class="primary">Fermer</button></div>
+    <div class="small-note">Corriger « Partie » ajuste aussi le score général. Corriger « Général » ne change que le général.</div>
+    <div class="row"><input id="search" placeholder="Rechercher un pseudo"><input id="newPlayer" placeholder="Nouveau pseudo"><button id="addPlayer" class="secondary">Ajouter</button></div>
+    <table><thead><tr><th>Pseudo</th><th>Partie</th><th>Général</th><th></th></tr></thead><tbody id="manageBody"></tbody></table>
+  </div></div>
+  <div class="shell">
+    <header>
+      <div><div class="eyebrow">STUDIO DE JEU</div><h1>BLIND<span>TEST</span></h1></div>
+      <div class="header-right"><a class="home" href="index.html">🏠 Accueil</a><button id="headerConnect" class="secondary">🔌 Connecter</button><button id="settingsBtn" class="secondary">⚙ Réglages</button><span id="twitchState" class="pill muted">Chat déconnecté</span></div>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div><div class="eyebrow">SESSION EN COURS</div><h2 id="gameStatus">Prêt à jouer ?</h2><p id="trackCounter">Aucun morceau chargé</p></div>
+        <div class="hero-actions"><button id="startBtn" class="primary">▶ Nouvelle partie</button><button id="nextBtn" class="secondary">Passer le titre</button><button id="shuffleGame" class="secondary">🔀 Mélanger</button><button id="endBtn" class="secondary">🏁 Terminer</button><button id="generalBtn" class="secondary">🏆 Général</button><button id="manageBtn" class="secondary">📋 Scores</button></div>
+      </section>
+
+      <div class="grid">
+        <div class="left"><section class="panel player-panel">
+          <div class="section-head"><div><div class="eyebrow">LECTEUR</div><h3>Le morceau mystère</h3></div><span class="pill live" id="roundState">EN ATTENTE</span></div>
+          <div class="embed-wrap"><div id="spotifyEmbed"></div><div id="mask" class="hidden"><span class="disc">♫</span><b>Titre mystère</b></div></div>
+          <div class="progress-label"><span id="elapsed">00:00</span><span id="duration">00:30</span></div>
+          <div class="progress"><div id="progressBar"></div></div>
+          <div class="player-controls">
+            <button id="playPauseBtn" class="circle">▶</button>
+            <button id="revealBtn" class="secondary">Révéler la réponse</button>
+          </div>
+          <div class="live-settings">
+            <label>Points pour<select id="answerMode"><option value="both2">Titre et artiste</option><option value="title">Titre seul</option><option value="artist">Artiste seul</option></select></label>
+            <label>Tolérance aux fautes<select id="tolerance"><option value="normal">Normale</option><option value="large">Large</option><option value="strict">Stricte</option></select></label>
+          </div>
+          <div class="small-note">Titre ou artiste : <b>5 pts</b> au premier, 2 aux suivants, 1 après 60 % du temps.<br>Les deux en premier dans le même message : <b>15 pts</b> ⭐</div>
+          <div id="answerReveal" class="answer hidden"><div class="eyebrow">RÉPONSE</div><strong id="answerTitle">—</strong><span id="answerArtist">—</span></div>
+        </section></div>
+<div class="center">
+      <section class="panel tables">
+        <div><div class="section-head"><h3>Réponses du titre</h3></div><table><thead><tr><th>Pseudo</th><th>Trouvé</th><th>Temps</th><th>Points</th></tr></thead><tbody id="answersBody"></tbody></table></div>
+        <div><div class="section-head"><h3>Scores</h3><select id="scoreView"></select><button id="resetScores" class="text-btn">Effacer ce classement</button></div><table><thead><tr><th>#</th><th>Pseudo</th><th>Trouvés</th><th>Temps moyen</th><th>Points</th></tr></thead><tbody id="scoresBody"></tbody></table></div>
+      </section>
+      </div>
+<div class="right">
+
+        <section class="panel chat-panel">
+          <div class="section-head"><div><div class="eyebrow">TWITCH</div><h3>Chat en direct</h3></div><span class="pill" id="chatCount">0 message</span></div>
+          <div id="chatMessages" class="chat-messages"><div class="empty">Les messages du chat apparaîtront ici.</div></div>
+          <div class="chat-foot"><span>Réponses détectées automatiquement</span><button id="clearChat" class="text-btn">Effacer</button></div>
+        </section>
+      </div></div>
+    </main>
+    <footer>Blind Test Twitch · Prototype local · Les scores sont sauvegardés dans ce navigateur</footer>
+  </div>
+  <script src="praise.js"></script><script src="history.js"></script><script src="spotify-list.js"></script><script src="app.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>

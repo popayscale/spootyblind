@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Devine le mot</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="outil.css"></head><body class="tool">
+<header class="bar"><a class="home" href="index.html">🏠 Accueil</a><h1>Devine le mot</h1><span id="chatState" class="pill muted">Chat déconnecté</span></header>
+<div class="cols">
+<section class="panel"><label>Chaîne à écouter<input id="channel" placeholder="nom de la chaîne ou lien Twitch"></label>
+<label>Mot ou phrase à deviner<input id="secret" type="password" autocomplete="off"></label>
+<label><input id="peek" type="checkbox"> Afficher le mot (attention au partage d’écran)</label>
+<button id="connect" class="secondary">🔌 Connecter</button> <button id="start" class="primary">▶ Lancer</button> <button id="stop" class="secondary">■ Arrêter</button><div id="info" class="status">Le premier message qui contient le mot gagne. Majuscules, accents et ponctuation sont ignorés.</div></section>
+<section class="panel"><div id="winner">En attente d’un mot.</div><div class="section-head"><h3>Historique</h3><button id="export" class="secondary">💾 Enregistrer</button><button id="clear" class="text-btn">Effacer</button></div><ul id="history"></ul></section>
+<section class="panel chat"><h3>Chat</h3><div id="chat"></div></section></div>
+<script src="praise.js"></script><script src="history.js"></script><script src="devine.js"></script></body></html>

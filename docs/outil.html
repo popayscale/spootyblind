@@ -1,0 +1,22 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BlindTest Studio</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="outil.css"></head><body class="tool"><header class="bar"><a class="home" href="index.html">🏠 Accueil</a><h1 id="name"></h1><input id="channel" placeholder="Chaîne Twitch"><button id="connect" class="secondary">🔌 Connecter</button><span id="chatState" class="pill muted">Chat déconnecté</span></header>
+<div class="cols">
+<section class="panel setup">
+ <div id="mixSetup"><div class="small-note">Dans l’application Spotify sur ordinateur : ouvrez la playlist, cliquez un titre, <b>Ctrl+A</b> puis <b>Ctrl+C</b>, et collez ici avec <b>Ctrl+V</b>. Un lien YouTube fonctionne aussi.</div><textarea id="addLink" placeholder="Liens de titres Spotify ou d’une vidéo YouTube"></textarea><button id="addList" class="secondary">➕ Ajouter la liste</button><textarea id="list" placeholder="Un élément par ligne :
+https://youtu.be/… ; Titre ; Artiste
+https://open.spotify.com/playlist/…
+https://…/son.mp3 ; Réponse
+https://…/image.jpg ; Réponse
+Capitale de l’Italie ? ; Rome"></textarea><label>Importer un fichier .txt ou .csv<input id="file" type="file" accept=".txt,.csv"></label><button id="export" class="text-btn">💾 Enregistrer la liste</button><label>Secondes par élément<input id="seconds" type="number" min="5" value="20"></label></div>
+ <div id="quizSetup"><label>Thèmes (aucun coché = mélange de tout)</label><div id="themes"></div><label>Difficulté<select id="level"><option value="">Mélange</option><option value="facile">Facile</option><option value="normal">Normal</option><option value="difficile">Difficile</option></select></label><label><input id="choices" type="checkbox" checked> Proposer 4 choix (un seul essai)</label><label>Chrono par question, en secondes (0 = sans chrono)<input id="qseconds" type="number" min="0" max="300" value="0"></label><button id="forget" class="text-btn">Oublier les questions déjà posées</button><div class="small-note">Questions : Quiz API, Jonathan Moreschi (quizzapi.jomoreschi.fr). Usage non commercial.</div></div>
+ <label>Nombre de questions<input id="count" type="number" min="1" value="10"></label>
+ <label>Tolérance aux fautes<select id="tolerance"><option value="normal">Normale</option><option value="large">Large</option><option value="strict">Stricte</option></select></label>
+ <button id="start" class="primary">▶ Lancer</button><button id="shuffle" class="secondary">🔀 Remélanger</button><label>Historique<select id="past"></select></label><button id="again" class="secondary">↻ Rejouer</button><div id="info" class="status"></div>
+</section>
+<section class="panel stage"><div id="progress" class="pill muted">Prêt</div><div id="track"><div id="bar"></div></div><h2 id="question">Préparez la partie à gauche.</h2><div id="media"></div><div id="options"></div><div id="solution"></div>
+ <div class="row"><button id="pause" class="secondary">⏸ Pause</button><button id="replay" class="secondary">▶ Relancer le média</button><button id="reveal" class="secondary">Révéler</button><button id="next" class="primary">Suivant</button></div>
+ <div class="section-head"><h3>Scores</h3><select id="view"><option value="game">Partie</option><option value="global">Général</option></select><button id="podiumBtn" class="secondary">🏆 Podium</button><button id="clear" class="text-btn">Effacer</button></div>
+ <table><tbody id="scores"></tbody></table></section>
+<section class="panel chat"><h3>Chat</h3><div id="chat"></div></section></div>
+<div id="countdown" class="hidden"><p>La partie commence dans</p><b id="countValue">5</b></div>
+<div id="podium" class="hidden"><h2 id="podiumTitle"></h2><div id="steps"></div><button id="close" class="primary">Fermer</button></div>
+<script src="praise.js"></script><script src="history.js"></script><script src="spotify-list.js"></script><script src="outil.js"></script><script src="https://open.spotify.com/embed/iframe-api/v1" async></script></body></html>
